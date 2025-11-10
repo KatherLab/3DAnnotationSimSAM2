@@ -15,7 +15,7 @@ project_root
 ...
 ```
 
-Create a virutal enrironment (tested for Python 3.11.2) and install the dependencies from the original SAM 2 repository and additional packages
+Create a virutal enrironment (tested for Python 3.11.12) and install the dependencies from the original SAM 2 repository and additional packages
 ```
 pip install -e .
 pip install "pandas>=2.2.2" "monai>=1.3.2" "SimpleITK>=2.3.1" "matplotlib>=3.9.1" "scipy>=1.14.0" "torch==2.4.0" "torchvision==0.19.0"
@@ -30,7 +30,7 @@ bash download_ckpts.sh
 To simulate SAM 2-assisted annotation, you need a dataset organized in the following structure:
 ```
 dataset_root/
-└── SAM_2_frames_4/
+└── SAM_2_annotation_simulation/
     ├── ImagesTr/
     │   └── patient_x/
     │       ├── 0.png # single CT/MRI slice, as 8bit png
@@ -45,7 +45,7 @@ dataset_root/
     |   ...
     ├── labeled_labelsTr/
     │   ├── patient_x_cls_1.nii.gz
-    │   └── patient_+1_cls_1.nii.gz
+    │   └── patient_x+1_cls_1.nii.gz
     |   ...
     └── labelsTr_cls_1/
         ├── patient_x.nii.gz
@@ -60,7 +60,7 @@ Each subfolder (e.g., patient_x/) represents a single 3D scan, with each image (
 
 coordinates_center.csv
 
-Located inside each patient folder and specifies the center slice and initial prompt coordinates used by SAM 2. The box coordinates were derived by the ground truth segmentation masks.
+This file is located inside each patient folder and specifies the center slice and initial prompt coordinates used by SAM 2. The box coordinates were derived by the ground truth segmentation masks.
 
 example:
 | class | label_id | bbox_x1 | bbox_y1 | bbox_x2 | bbox_y2 | Description                     |
@@ -105,11 +105,11 @@ to
 if os.path.splitext(p)[-1] in [".jpg", ".jpeg", ".JPG", ".JPEG", '.png']
 ```
 # Run annotation simulation
-For your preprocessed dataset and dice_thresh (tau parameter in the paper), run
+For your preprocessed dataset, dice_thresh and nsd_1mm_thresh (tau parameter in the paper), run
 ```
-python project_root/annotation_simulation/video_prediction.py --prompt box --dice_thresh 0.9 --dataset_path /path/to/dataset_root
+python project_root/annotation_simulation/video_prediction.py --prompt box --dice_thresh 0.9 --nsd_1mm_thresh 0.9 --dataset_path /path/to/dataset_root
 ```
-The script outputs the segmentation masks with which you can then train a segmentation model, e.g. using nnUNet (see their repository for more details).
+The script outputs the segmentation masks with which you can then train a segmentation model, e.g. using nnUNet (see nnUNet repository for more details).
 
 # Reference
 If you find our work useful in your research or if you use parts of this code please consider citing our publication.
