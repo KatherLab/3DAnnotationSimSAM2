@@ -109,7 +109,7 @@ For your preprocessed dataset, dice_thresh and nsd_1mm_thresh (tau parameter in 
 ```
 python project_root/annotation_simulation/video_prediction.py --prompt box --dice_thresh 0.9 --nsd_1mm_thresh 0.9 --dataset_path /path/to/dataset_root
 ```
-The script outputs the segmentation masks with which you can then train a segmentation model, e.g. using nnUNet (see nnUNet repository for more details).
+The script outputs the segmentation masks in folder tiny_ann_sim_labelsTr. You can then train a segmentation model with these masks, e.g. using nnUNet (see nnUNet repository for more details).
 
 # Reference
 If you find our work useful in your research or if you use parts of this code please consider citing our publication.
